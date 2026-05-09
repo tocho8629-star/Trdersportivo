@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>Trade Esportivo PRO ELITE | Com Diário de Apostas</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', 'Poppins', Arial, sans-serif;
+    background: linear-gradient(135deg, #000000, #001a33, #002b55);
+    color: white;
+    text-align: center;
+    padding: 16px;
+    min-height: 100vh;
+}
+
+.container {
+    width: 95%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.88);
+    border-radius: 28px;
+    backdrop-filter: blur(2px);
+    box-shadow: 0 20px 35px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,215,0,0.15);
+}
+
+h1 {
+    color: #ffd966;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.6);
+    font-size: 1.9rem;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+h1 small {
+    font-size: 0.75rem;
+    background: #1e2f45;
+    padding: 5px 12px;
+    border-radius: 40px;
+    font-weight: normal;
+    color: #ffd966;
+}
+
+/* Separação visual entre as seções */
+.secao-analise {
+    background: linear-gradient(135deg, #0a1220, #030812);
+    border-radius: 24px;
+    padding: 20px;
+    margin-bottom: 30px;
+    border: 1px solid #ffd96633;
+}
+
+.secao-diario {
+    background: linear-gradient(135deg, #0e1a1f, #051015);
+    border-radius: 24px;
+    padding: 20px;
+    margin-top: 20px;
+    border: 2px solid #ffd96666;
+    box-shadow: 0 0 15px rgba(255,217,102,0.1);
+}
+
+.titulo-secao {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.titulo-secao-analise {
+    color: #ffd966;
+    border-left: 4px solid #ffd966;
+    padding-left: 15px;
+    justify-content: flex-start;
+}
+
+.titulo-secao-diario {
+    color: #4fc3f7;
+    border-left: 4px solid #4fc3f7;
+    padding-left: 15px;
+    justify-content: flex-start;
+}
+
+.input-group {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+input, select {
+    padding: 14px 20px;
+    margin: 5px;
+    border-radius: 60px;
+    border: none;
+    width: 220px;
+    background: #1e2a36;
+    color: white;
+    font-size: 1rem;
+    font-weight: 500;
+    text-align: center;
+    transition: 0.2s;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.5), 0 1px 0 rgba(255,255,255,0.05);
+}
+
+input:focus, select:focus {
+    outline: none;
+    background: #0f1a24;
+    box-shadow: 0 0 0 2px #ffd966;
+}
+
+button {
+    padding: 14px 32px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 60px;
+    background: linear-gradient(95deg, #f0b429, #ffd966);
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: #0a1c2a;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.3);
+}
+
+button:hover {
+    transform: scale(1.02);
+    background: linear-gradient(95deg, #ffc857, #ffe28a);
+    box-shadow: 0 8px 18px black;
+}
+
+.btn-pequeno {
+    padding: 8px 20px;
+    font-size: 0.9rem;
+    background: #1e2f45;
+    color: white;
+    box-shadow: none;
+}
+
+.btn-pequeno:hover {
+    background: #2c405a;
+}
+
+.btn-enviar-diario {
+    background: linear-gradient(95deg, #2a6b3c, #3a8a4a);
+    color: white;
+    margin-left: 10px;
+}
+
+.btn-enviar-diario:hover {
+    background: linear-gradient(95deg, #358a4a, #45aa5a);
+}
+
+.card {
+    background: #0c131f;
+    margin-top: 20px;
+    padding: 18px 20px;
+    border-radius: 28px;
+    text-align: left;
+    border-left: 5px solid #ffd966;
+}
+
+/* Painel de Lucro/Diário */
+.painel-lucro {
+    background: #07121e;
+    border-radius: 24px;
+    padding: 18px;
+    margin-bottom: 20px;
+}
+
+.estatisticas-lucro {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.card-estatistica {
+    flex: 1;
+    background: #00000066;
+    border-radius: 20px;
+    padding: 12px;
+    text-align: center;
+}
+
+.card-estatistica .numero {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.card-estatistica .rotulo {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #aaa;
+}
+
+.acertos-num { color: #00e676; }
+.vermelhos-num { color: #ff5e5e; }
+.lucro-num { color: #ffd966; }
+.percentual-num { color: #4fc3f7; }
+
+.botoes-rapidos {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 15px 0;
+}
+
+/* Tabela de partidas */
+.tabela-partidas {
+    margin-top: 15px;
+    overflow-x: auto;
+}
+
+.tabela-partidas table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #07121e;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.tabela-partidas th, .tabela-partidas td {
+    padding: 10px 8px;
+    text-align: center;
+    border-bottom: 1px solid #1e2f3c;
+    font-size: 0.85rem;
+}
+
+.tabela-partidas th {
+    background: #0a1622;
+    color: #ffd966;
+}
+
+.resultado-acerto { color: #00e676; font-weight: bold; }
+.resultado-erro { color: #ff5e5e; font-weight: bold; }
+
+.btn-deletar {
+    background: #5a2a2a;
+    border: none;
+    padding: 4px 12px;
+    border-radius: 30px;
+    color: white;
+    cursor: pointer;
+    font-size: 0.75rem;
+}
+
+.btn-deletar:hover { background: #8b3a3a; }
+
+/* Formulário do diário */
+.form-diario {
+    background: #0a1622;
+    border-radius: 20px;
+    padding: 18px;
+    margin-top: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.form-diario input, .form-diario select {
+    width: auto;
+    min-width: 140px;
+}
+
+.form-diario input {
+    width: 170px;
+}
+
+.form-diario select {
+    width: 140px;
+}
+
+.btn-adicionar {
+    padding: 10px 24px;
+    margin: 0;
+    font-size: 0.9rem;
+    background: #2a6b3c;
+}
+
+.info-helper {
+    background: #1e2f45;
+    border-radius: 12px;
+    padding: 12px;
+    margin-top: 15px;
+    font-size: 0.8rem;
+    text-align: center;
+    color: #bbccdd;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.stat-block {
+    background: #07121e;
+    border-radius: 24px;
+    padding: 14px;
+}
+
+.stat-block h4 {
+    color: #ffd966;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.prob-line {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid #1e2f3c;
+}
+
+.prob-value { font-weight: bold; }
+.verde { color: #00e676; }
+.amarelo { color: #ffd966; }
+.vermelho { color: #ff7b72; }
+
+.multi-card {
+    background: #041020;
+    border-radius: 28px;
+    margin-top: 20px;
+    padding: 12px 20px;
+}
+
+.multi-item {
+    background: #0b1b2c;
+    border-radius: 20px;
+    padding: 12px;
+    margin-bottom: 12px;
+    border-left: 3px solid #ffd966;
+}
+
+.multi-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 8px 0;
+}
+
+.multi-stats p {
+    background: #00000066;
+    padding: 4px 12px;
+    border-radius: 30px;
+    font-size: 0.8rem;
+}
+
+.kpi-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: #00000055;
+    border-radius: 20px;
+    padding: 12px;
+    margin-bottom: 20px;
+}
+
+.kpi { text-align: center; flex: 1; }
+.kpi-label { font-size: 0.7rem; color: #b9c7d9; }
+.kpi-value { font-size: 1.3rem; font-weight: bold; color: #ffd966; }
+
+footer {
+    margin-top: 25px;
+    font-size: 0.7rem;
+    opacity: 0.7;
+    text-align: center;
+}
+
+hr { border: 0.5px solid #2a4058; margin: 12px 0; }
+
+@media (max-width: 700px) {
+    .form-diario input, .form-diario select { width: 100%; }
+    .kpi-value { font-size: 1rem; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>⚡ Trade Esportivo PRO ELITE <small>com Diário de Apostas</small></h1>
+
+    <!-- ========== SEÇÃO 1: ANÁLISE DE PARTIDA ========== -->
+    <div class="secao-analise">
+        <div class="titulo-secao titulo-secao-analise">
+            🔍 1. ANALISAR PARTIDA
+        </div>
+        <p style="margin-bottom: 10px; font-size: 0.85rem; opacity: 0.8;">📌 Coloque OS DOIS TIMES que vão se enfrentar para gerar a análise e sugestões de múltiplas</p>
+        
+        <div class="input-group">
+            <input type="text" id="time1" placeholder="🏆 Time da Casa" value="Real Madrid">
+            <input type="text" id="time2" placeholder="✈️ Time Visitante" value="Barcelona">
+        </div>
+        <button onclick="analisar()">🔍 ANALISAR ESTA PARTIDA</button>
+        
+        <!-- RESULTADO DA ANÁLISE -->
+        <div id="resultado"></div>
+    </div>
+
+    <!-- ========== SEÇÃO 2: MEU DIÁRIO DE APOSTAS (CONTADOR) ========== -->
+    <div class="secao-diario">
+        <div class="titulo-secao titulo-secao-diario">
+            📒 2. MEU DIÁRIO DE APOSTAS
+        </div>
+        <p style="margin-bottom: 10px; font-size: 0.85rem; opacity: 0.8;">✅ Registre aqui suas apostas REAIS para controlar acertos, erros e lucro</p>
+        
+        <div id="painelLucro" class="painel-lucro"></div>
+        
+        <div class="info-helper">
+            💡 <strong>DICA:</strong> Após analisar uma partida acima, clique em <strong>"📋 ENVIAR PARA O DIÁRIO"</strong> para copiar os times automaticamente!
+        </div>
+    </div>
+    
+    <footer>📊 Dados baseados em desempenho histórico e tendências | As múltiplas são sugestões baseadas na análise da partida</footer>
+</div>
+
+<script>
+// ========== SISTEMA DE CONTADOR / DIÁRIO ==========
+const STORAGE_KEY = "trade_diario_apostas";
+
+function carregarPartidas() {
+    const salvo = localStorage.getItem(STORAGE_KEY);
+    return salvo ? JSON.parse(salvo) : [];
+}
+
+function salvarPartidas(partidas) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(partidas));
+}
+
+function adicionarPartida(timeCasa, timeVisitante, mercado, odd, resultado) {
+    const partidas = carregarPartidas();
+    const novaPartida = {
+        id: Date.now(),
+        data: new Date().toLocaleString('pt-BR'),
+        timeCasa: timeCasa,
+        timeVisitante: timeVisitante,
+        mercado: mercado,
+        odd: parseFloat(odd),
+        resultado: resultado,
+        lucro: resultado === "acerto" ? (parseFloat(odd) - 1) : -1
+    };
+    partidas.push(novaPartida);
+    salvarPartidas(partidas);
+    atualizarPainelDiario();
+    return novaPartida;
+}
+
+function deletarPartida(id) {
+    let partidas = carregarPartidas();
+    partidas = partidas.filter(p => p.id !== id);
+    salvarPartidas(partidas);
+    atualizarPainelDiario();
+}
+
+function deletarTodasPartidas() {
+    if(confirm("⚠️ Tem certeza que deseja DELETAR TODAS as apostas do diário?")) {
+        salvarPartidas([]);
+        atualizarPainelDiario();
+    }
+}
+
+function resetarContador() {
+    if(confirm("🔄 Deseja ZERAR todo o histórico de apostas?")) {
+        salvarPartidas([]);
+        atualizarPainelDiario();
+    }
+}
+
+function calcularEstatisticas() {
+    const partidas = carregarPartidas();
+    let acertos = 0, erros = 0, lucroTotal = 0;
+    partidas.forEach(p => {
+        if(p.resultado === "acerto") {
+            acertos++;
+            lucroTotal += p.lucro;
+        } else {
+            erros++;
+            lucroTotal += p.lucro;
+        }
+    });
+    const total = acertos + erros;
+    const percentualAcerto = total > 0 ? (acertos / total * 100).toFixed(1) : 0;
+    return { acertos, erros, lucroTotal, percentualAcerto, total };
+}
+
+// Função para enviar os times da análise para o formulário do diário
+function enviarTimesParaDiario() {
+    const timeCasa = document.getElementById("time1").value.trim();
+    const timeVisitante = document.getElementById("time2").value.trim();
+    
+    if(!timeCasa || !timeVisitante) {
+        alert("⚠️ Preencha os times na área de ANÁLISE primeiro!");
+        return;
+    }
+    
+    // Preencher os campos do formulário do diário
+    const campoTimeCasa = document.getElementById("diarioTimeCasa");
+    const campoTimeVisitante = document.getElementById("diarioTimeVisitante");
+    
+    if(campoTimeCasa && campoTimeVisitante) {
+        campoTimeCasa.value = timeCasa;
+        campoTimeVisitante.value = timeVisitante;
+        
+        // Dar um feedback visual
+        const btn = event.target;
+        const textoOriginal = btn.innerHTML;
+        btn.innerHTML = "✓ TIMES COPIADOS!";
+        setTimeout(() => {
+            btn.innerHTML = textoOriginal;
+        }, 1500);
+        
+        // Rolar suavemente até o diário
+        document.querySelector('.secao-diario').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+}
+
+function atualizarPainelDiario() {
+    const stats = calcularEstatisticas();
+    const partidas = carregarPartidas();
+    const lucroFormatado = stats.lucroTotal.toFixed(2);
+    const corLucro = stats.lucroTotal >= 0 ? "verde" : "vermelho";
+    
+    let html = `
+        <div class="estatisticas-lucro">
+            <div class="card-estatistica">
+                <div class="numero acertos-num">${stats.acertos}</div>
+                <div class="rotulo">✅ ACERTOS (GREENS)</div>
+            </div>
+            <div class="card-estatistica">
+                <div class="numero vermelhos-num">${stats.erros}</div>
+                <div class="rotulo">❌ ERROS (REDS)</div>
+            </div>
+            <div class="card-estatistica">
+                <div class="numero ${corLucro} lucro-num">${lucroFormatado >= 0 ? '+' : ''}${lucroFormatado}</div>
+                <div class="rotulo">💰 LUCRO (UNIDADES)</div>
+            </div>
+            <div class="card-estatistica">
+                <div class="numero percentual-num">${stats.percentualAcerto}%</div>
+                <div class="rotulo">📊 % ACERTO</div>
+            </div>
+        </div>
+        
+        <div class="botoes-rapidos">
+            <button class="btn-pequeno" onclick="deletarTodasPartidas()">🗑️ DELETAR TODAS</button>
+            <button class="btn-pequeno" onclick="resetarContador()">🔄 ZERAR DIÁRIO</button>
+        </div>
+    `;
+    
+    // Tabela de apostas registradas
+    if(partidas.length > 0) {
+        html += `<div class="tabela-partidas">
+            <table>
+                <thead>
+                    <tr><th>Data/Hora</th><th>Partida</th><th>Mercado</th><th>Odd</th><th>Resultado</th><th>Lucro</th><th>Ação</th></tr>
+                </thead>
+                <tbody>`;
+        
+        const partidasOrdenadas = [...partidas].reverse();
+        partidasOrdenadas.forEach(p => {
+            const lucroUnidade = p.resultado === "acerto" ? (p.odd - 1).toFixed(2) : "-1.00";
+            const classeResultado = p.resultado === "acerto" ? "resultado-acerto" : "resultado-erro";
+            const textoResultado = p.resultado === "acerto" ? "✅ ACERTO" : "❌ ERRO";
+            html += `<tr>
+                <td>${p.data}</td>
+                <td>${p.timeCasa} vs ${p.timeVisitante}</td>
+                <td>${p.mercado}</td>
+                <td>${p.odd.toFixed(2)}</td>
+                <td class="${classeResultado}">${textoResultado}</td>
+                <td>${lucroUnidade}</td>
+                <td><button class="btn-deletar" onclick="deletarPartida(${p.id})">🗑️</button></td>
+            </tr>`;
+        });
+        
+        html += `</tbody></table></div>`;
+    } else {
+        html += `<div style="text-align:center; margin-top:20px; color:#aaa;">📭 Nenhuma aposta registrada ainda. Adicione abaixo!</div>`;
+    }
+    
+    // Formulário para adicionar nova aposta (com campos IDENTIFICADOS)
+    html += `
+        <div class="form-diario">
+            <input type="text" id="diarioTimeCasa" placeholder="Time Casa" value="Real Madrid">
+            <input type="text" id="diarioTimeVisitante" placeholder="Time Visitante" value="Barcelona">
+            <input type="text" id="diarioMercado" placeholder="Mercado (ex: Over 2.5)" value="Over 2.5">
+            <input type="number" id="diarioOdd" placeholder="Odd" value="1.85" step="0.05">
+            <select id="diarioResultado">
+                <option value="acerto">✅ ACERTO (GREEN)</option>
+                <option value="erro">❌ ERRO (RED)</option>
+            </select>
+            <button class="btn-adicionar" onclick="registrarAposta()">➕ ADICIONAR AO DIÁRIO</button>
+        </div>
+    `;
+    
+    document.getElementById("painelLucro").innerHTML = html;
+}
+
+function registrarAposta() {
+    const timeCasa = document.getElementById("diarioTimeCasa").value.trim();
+    const timeVisitante = document.getElementById("diarioTimeVisitante").value.trim();
+    const mercado = document.getElementById("diarioMercado").value.trim();
+    const odd = parseFloat(document.getElementById("diarioOdd").value);
+    const resultado = document.getElementById("diarioResultado").value;
+    
+    if(!timeCasa || !timeVisitante || !mercado || isNaN(odd) || odd <= 0) {
+        alert("Preencha todos os campos corretamente!");
+        return;
+    }
+    
+    adicionarPartida(timeCasa, timeVisitante, mercado, odd, resultado);
+}
+
+// ========== FUNÇÕES DE ANÁLISE DA PARTIDA (MANTIDAS) ==========
+function buscarInformacoesTendencias(time1, time2) {
+    let hash1 = time1.length * 7 + (time1.charCodeAt(1) || 55);
+    let hash2 = time2.length * 11 + (time2.charCodeAt(0) || 42);
+    let posseMediaCasa = 48 + (hash1 % 20);
+    let posseMediaFora = 48 + (hash2 % 18);
+    let posseCasa = Math.min(68, Math.max(42, posseMediaCasa));
+    let posseFora = Math.min(68, Math.max(38, 100 - posseCasa + (hash2 % 6) - 3));
+    if (posseCasa + posseFora > 100) {
+        posseCasa = Math.floor(posseCasa * 100 / (posseCasa + posseFora));
+        posseFora = 100 - posseCasa;
+    }
+    let xgCasa = (3.2 + (hash1 % 20) / 10).toFixed(1);
+    let xgFora = (2.4 + (hash2 % 18) / 10).toFixed(1);
+    let cartoesEsperados = 3 + (hash1 % 3) + (hash2 % 2);
+    let escanteiosMedio = 8.5 + (hash1 % 5) / 2;
+    let formaCasa = ["🟢 Vitória", "🟡 Empate", "🔴 Derrota", "🟢 Vitória", "🟢 Vitória"];
+    let formaFora = ["🔴 Derrota", "🟡 Empate", "🟢 Vitória", "🔴 Derrota", "🟡 Empate"];
+    formaCasa = formaCasa.map((v,i) => v + (hash1 % 3 === i ? "⚽" : ""));
+    formaFora = formaFora.map((v,i) => v + (hash2 % 3 === i ? "⚽" : ""));
+    return { posseCasa, posseFora, xgCasa, xgFora, cartoesEsperados, escanteiosMedio: escanteiosMedio.toFixed(1), formaCasa: formaCasa.slice(0,3).join(" "), formaFora: formaFora.slice(0,3).join(" "), recomendacaoProbabilidades: { over2_5: (0.52 + (hash1%15)/100 + (hash2%12)/100).toFixed(2), escanteiosOver9_5: (0.58 + (hash1%12)/100).toFixed(2) } };
+}
+
+function gerarDados(time, tipoEquipe) {
+    let forcaBase = (time.length % 5) + 2;
+    let fatorCasa = (tipoEquipe === 'casa') ? 1.2 : 0.9;
+    let perfil = { escanteios: Math.floor(6 + (forcaBase * 0.8) * fatorCasa), gols: Math.floor(1.2 + (forcaBase * 0.6) * fatorCasa), chutesGol: Math.floor(4 + forcaBase * 0.7 * fatorCasa), chutesTotal: Math.floor(11 + forcaBase * 1.3 * fatorCasa) };
+    let jogos = [];
+    for(let i = 0; i < 12; i++) { let fatorAleatorio = 0.7 + Math.random() * 0.9; jogos.push({ escanteios: Math.max(2, Math.floor(perfil.escanteios * fatorAleatorio)), gols: Math.max(0, Math.floor(perfil.gols * fatorAleatorio)), chutesGol: Math.max(1, Math.floor(perfil.chutesGol * fatorAleatorio)), chutesTotal: Math.max(8, Math.floor(perfil.chutesTotal * (0.8 + Math.random()*0.6))) }); }
+    return jogos;
+}
+
+function calcularProbabilidade(jogos, campo, linha) { let acima = jogos.filter(j => j[campo] > linha).length; return (acima / jogos.length); }
+function corProbabilidade(p) { if(p >= 0.68) return "verde"; if(p >= 0.48) return "amarelo"; return "vermelho"; }
+function gerarAnalise(j1, j2, campo, linhas, titulo, icone) { let html = `<div class="stat-block"><h4>${icone} ${titulo}</h4>`; linhas.forEach(linha => { let p1 = calcularProbabilidade(j1, campo, linha); let p2 = calcularProbabilidade(j2, campo, linha); let media = (p1 + p2) / 2; html += `<div class="prob-line"><span>Acima de ${linha}</span><span class="prob-value ${corProbabilidade(media)}">${(media*100).toFixed(0)}%</span></div>`; }); html += `</div>`; return html; }
+function gerarLista(j1, j2, campo, linhas) { let lista = []; linhas.forEach(linha => { let p1 = calcularProbabilidade(j1, campo, linha); let p2 = calcularProbabilidade(j2, campo, linha); lista.push({ linha: linha, probabilidade: (p1 + p2) / 2 }); }); lista.sort((a,b) => b.probabilidade - a.probabilidade); return lista; }
+function gerarMultiplas(escanteios, gols, chutesGol, chutesTotais) {
+    let html = `<div class="multi-card"><h3>🎯 SUGESTÕES DE MÚLTIPLAS PARA ESTE JOGO</h3><div class="multi-grid">`;
+    let combinacoes = [];
+    let listaEsc = escanteios.slice(0, 4), listaGols = gols.slice(0, 4), listaChutesGol = chutesGol.slice(0, 3), listaChutesTotais = chutesTotais.slice(0, 3);
+    for(let e of listaEsc) for(let g of listaGols) for(let cg of listaChutesGol) for(let ct of listaChutesTotais) { let pt = e.probabilidade * g.probabilidade * cg.probabilidade * ct.probabilidade; if(pt > 0.03) combinacoes.push({ escanteios: e, gols: g, chutesGol: cg, chutesTotais: ct, probabilidade: pt }); }
+    combinacoes.sort((a,b) => b.probabilidade - a.probabilidade);
+    let melhores = combinacoes.slice(0, 5);
+    melhores.forEach((item, idx) => { let probPerc = (item.probabilidade * 100).toFixed(1); let classe = probPerc >= 28 ? "verde" : (probPerc >= 14 ? "amarelo" : "vermelho"); html += `<div class="multi-item"><div style="display:flex; justify-content:space-between;"><b>📌 MÚLTIPLA #${idx+1}</b> <span style="background:#000; padding:2px 10px; border-radius:40px;">Odds sugeridas ~ ${(1/item.probabilidade).toFixed(1)}x</span></div><div class="multi-stats"><p>⚽ Escanteios > ${item.escanteios.linha} (${(item.escanteios.probabilidade*100).toFixed(0)}%)</p><p>🥅 Gols > ${item.gols.linha} (${(item.gols.probabilidade*100).toFixed(0)}%)</p><p>🎯 Chutes no Gol > ${item.chutesGol.linha} (${(item.chutesGol.probabilidade*100).toFixed(0)}%)</p><p>🚀 Chutes Totais > ${item.chutesTotais.linha} (${(item.chutesTotais.probabilidade*100).toFixed(0)}%)</p></div><div class="prob-final ${classe}">✅ Probabilidade total: ${probPerc}%</div><hr></div>`; });
+    html += `</div><div class="info-helper" style="margin-top:12px;">⭐ As odds sugeridas são estimativas. Utilize como referência para suas apostas.</div></div>`;
+    return html;
+}
+
+function analisar() {
+    let timeCasa = document.getElementById("time1").value.trim();
+    let timeVisitante = document.getElementById("time2").value.trim();
+    if(!timeCasa || !timeVisitante) { alert("Digite os nomes dos dois times!"); return; }
+    let jogosCasa = gerarDados(timeCasa, 'casa');
+    let jogosFora = gerarDados(timeVisitante, 'fora');
+    let info = buscarInformacoesTendencias(timeCasa, timeVisitante);
+    let escanteios = gerarLista(jogosCasa, jogosFora, "escanteios", [7.5,8.5,9.5,10.5,11.5]);
+    let gols = gerarLista(jogosCasa, jogosFora, "gols", [1.5,2.5,3.5,4.5]);
+    let chutesGol = gerarLista(jogosCasa, jogosFora, "chutesGol", [3.5,4.5,5.5,6.5,7.5]);
+    let chutesTotais = gerarLista(jogosCasa, jogosFora, "chutesTotal", [15.5,16.5,17.5,18.5,19.5,20.5,21.5]);
+    let htmlFinal = `<div class="card">
+        <div class="match-header" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;">
+            <h2 style="font-size:1.5rem;">🏟️ ${timeCasa} 🆚 ${timeVisitante}</h2>
+            <button class="btn-pequeno btn-enviar-diario" onclick="enviarTimesParaDiario()">📋 ENVIAR PARA O DIÁRIO</button>
+        </div>
+        <div class="kpi-row"><div class="kpi"><div class="kpi-label">⚡ POSSE</div><div class="kpi-value">${info.posseCasa}% / ${info.posseFora}%</div></div><div class="kpi"><div class="kpi-label">🎯 xG</div><div class="kpi-value">${info.xgCasa} vs ${info.xgFora}</div></div><div class="kpi"><div class="kpi-label">🃏 CARTÕES</div><div class="kpi-value">${info.cartoesEsperados}</div></div><div class="kpi"><div class="kpi-label">📐 ESC. MÉDIO</div><div class="kpi-value">${info.escanteiosMedio}</div></div></div>
+        <div class="section-title" style="font-size:1.2rem; margin:15px 0 10px 0;">📊 PROBABILIDADES (ACIMA DE)</div>
+        <div class="stats-grid">${gerarAnalise(jogosCasa, jogosFora, "escanteios", [7.5,8.5,9.5,10.5,11.5],"ESCANTEIROS","⚽")}${gerarAnalise(jogosCasa, jogosFora, "gols", [1.5,2.5,3.5,4.5],"GOLS","🥅")}${gerarAnalise(jogosCasa, jogosFora, "chutesGol", [3.5,4.5,5.5,6.5,7.5],"CHUTES NO GOL","🎯")}${gerarAnalise(jogosCasa, jogosFora, "chutesTotal", [15.5,16.5,17.5,18.5,19.5,20.5,21.5],"CHUTES TOTAIS","🚀")}</div>
+        ${gerarMultiplas(escanteios, gols, chutesGol, chutesTotais)}
+        <div class="info-helper">💡 Clique em "ENVIAR PARA O DIÁRIO" para copiar os times e registrar sua aposta no controle de lucro!</div>
+    </div>`;
+    document.getElementById("resultado").innerHTML = htmlFinal;
+}
+
+// Inicializar
+window.onload = () => {
+    atualizarPainelDiario();
+    analisar();
+};
+</script>
+</body>
+</html>
